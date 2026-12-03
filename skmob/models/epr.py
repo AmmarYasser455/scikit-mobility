@@ -318,7 +318,11 @@ class EPR:
             a list of integers, each identifying the location from which to start the simulation of each agent. Note that, if `starting_locations` is not None, its length must be equal to the value of `n_agents`, i.e., you must specify one starting location per agent. The default is None.
         
         od_matrix : numpy array or None, optional
-            the origin destination matrix to use for deciding the movements of the agent (element [i,j] is the probability of one trip from location with tessellation index i to j, normalized by origin location) (element [i,j] is the probability of one trip from location with tessellation index i to j, normalized by origin location). If `None`, it is computed "on the fly" during the simulation. The default is None.
+            Row i contains the probabilities of moving from tile i to each
+            destination tile, in tessellation order. If None (the default),
+            the simulation computes and caches each origin row the first time
+            it is needed for exploration, using the singly constrained gravity
+            model. Pass a precomputed matrix to use your own probabilities.
         
         relevance_column : str, optional
             the name of the column in `spatial_tessellation` to use as relevance variable. The default is "relevance".
@@ -543,7 +547,11 @@ class DensityEPR(EPR):
             a list of integers, each identifying the location from which to start the simulation of each agent. Note that, if `starting_locations` is not None, its length must be equal to the value of `n_agents`, i.e., you must specify one starting location per agent. The default is None.
         
         od_matrix : numpy array or None, optional
-            the origin destination matrix to use for deciding the movements of the agent (element [i,j] is the probability of one trip from location with tessellation index i to j, normalized by origin location). If `None`, it is computed "on the fly" during the simulation. The default is None.
+            Row i contains the probabilities of moving from tile i to each
+            destination tile, in tessellation order. If None (the default),
+            the simulation computes and caches each origin row the first time
+            it is needed for exploration, using the singly constrained gravity
+            model. Pass a precomputed matrix to use your own probabilities.
         
         random_state : int or None, optional
             if int, it is the seed used by the random number generator; if None, the random number generator is the RandomState instance used by np.random and random.random. The default is None.
@@ -676,7 +684,11 @@ class SpatialEPR(EPR):
             a list of integers, each identifying the location from which to start the simulation of each agent. Note that, if `starting_locations` is not None, its length must be equal to the value of `n_agents`, i.e., you must specify one starting location per agent. The default is None.
         
         od_matrix : numpy array or None, optional
-            the origin destination matrix to use for deciding the movements of the agent (element [i,j] is the probability of one trip from location with tessellation index i to j, normalized by origin location). If `None`, it is computed "on the fly" during the simulation. The default is None.
+            Row i contains the probabilities of moving from tile i to each
+            destination tile, in tessellation order. If None (the default),
+            the simulation computes and caches each origin row the first time
+            it is needed for exploration, using the singly constrained gravity
+            model. Pass a precomputed matrix to use your own probabilities.
         
         random_state : int or None, optional
             if int, it is the seed used by the random number generator; if None, the random number generator is the RandomState instance used by np.random and random.random. The default is None.
@@ -821,7 +833,11 @@ class Ditras(EPR):
             a list of integers, each identifying the location from which to start the simulation of each agent. Note that, if `starting_locations` is not None, its length must be equal to the value of `n_agents`, i.e., you must specify one starting location per agent. The default is None.
         
         od_matrix : numpy array or None, optional
-            the origin destination matrix to use for deciding the movements of the agent (element [i,j] is the probability of one trip from location with tessellation index i to j, normalized by origin location). If `None`, it is computed "on the fly" during the simulation. The default is None.
+            Row i contains the probabilities of moving from tile i to each
+            destination tile, in tessellation order. If None (the default),
+            the simulation computes and caches each origin row the first time
+            it is needed for exploration, using the singly constrained gravity
+            model. Pass a precomputed matrix to use your own probabilities.
         
         relevance_column : str, optional
             the name of the column in `spatial_tessellation` to use as relevance variable. The default is "relevance".
